@@ -1,0 +1,273 @@
+.screen {
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.screen::-webkit-scrollbar { display: none; }
+
+.hero {
+  position: relative;
+  padding-bottom: 24px;
+}
+
+.ambience {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 52px 16px 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.backBtn,
+.moreBtn {
+  background: rgba(0,0,0,0.3);
+  border: none;
+  color: rgba(255,255,255,0.85);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.backBtn:active,
+.moreBtn:active {
+  background: rgba(0,0,0,0.5);
+}
+
+.backBtn svg,
+.moreBtn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.artWrapper {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.heroInfo {
+  padding: 12px 24px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.albumTitle {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 4px;
+  letter-spacing: -0.02em;
+}
+
+.albumArtist {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.65);
+  margin: 0 0 4px;
+}
+
+.albumMeta {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.4);
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px 16px;
+}
+
+.actionLeft {
+  display: flex;
+  gap: 8px;
+}
+
+.likeBtn,
+.downloadBtn {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.45);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  transition: color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.likeBtn:active,
+.downloadBtn:active {
+  color: rgba(255,255,255,0.85);
+}
+
+.likeBtn svg,
+.downloadBtn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.playAllBtn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fff;
+  border: none;
+  color: #0a0a14;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(255,255,255,0.2);
+  transition: transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.playAllBtn:active {
+  transform: scale(0.93);
+}
+
+.playAllBtn svg {
+  width: 22px;
+  height: 22px;
+  margin-left: 2px;
+}
+
+.tracklist {
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.trackRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 6px;
+  border-radius: 10px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.trackRow:active {
+  background: rgba(255,255,255,0.06);
+}
+
+.activeTrack .trackTitle {
+  color: #7eb8f7;
+}
+
+.trackLeft {
+  width: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trackNum {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.35);
+  font-variant-numeric: tabular-nums;
+}
+
+.equalizer {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 16px;
+}
+
+.equalizer span {
+  width: 3px;
+  background: #7eb8f7;
+  border-radius: 1px;
+  animation: eq 0.8s ease-in-out infinite alternate;
+}
+
+.equalizer span:nth-child(2) { animation-delay: 0.2s; }
+.equalizer span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes eq {
+  from { height: 4px; }
+  to { height: 14px; }
+}
+
+.trackInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.trackTitle {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trackArtist {
+  display: block;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.4);
+  margin-top: 2px;
+}
+
+.trackDuration {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.35);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.trackMore {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.25);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 4px;
+  display: flex;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.trackMore svg {
+  width: 16px;
+  height: 16px;
+}
+
+.bottomPad {
+  height: 40px;
+}

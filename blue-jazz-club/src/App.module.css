@@ -1,0 +1,77 @@
+.app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #0a0a14;
+  overflow: hidden;
+  position: relative;
+}
+
+.screen {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.bottomArea {
+  flex-shrink: 0;
+  padding: 0 12px 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.miniPlayerWrapper {
+  padding-bottom: 8px;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 0 12px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  background: rgba(10, 10, 20, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.navBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.35);
+  cursor: pointer;
+  padding: 4px 16px;
+  border-radius: 8px;
+  transition: color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  min-width: 64px;
+}
+
+.navBtn:active {
+  background: rgba(255,255,255,0.06);
+}
+
+.navActive {
+  color: #fff;
+}
+
+.navIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navIcon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.navLabel {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}

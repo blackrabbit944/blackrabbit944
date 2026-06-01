@@ -1,0 +1,334 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideUp 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.ambience {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  pointer-events: none;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  padding: 52px 20px 12px;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.closeBtn,
+.moreBtn {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.8);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.closeBtn:active,
+.moreBtn:active {
+  background: rgba(255,255,255,0.1);
+}
+
+.closeBtn svg,
+.moreBtn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.headerText {
+  flex: 1;
+  text-align: center;
+}
+
+.headerLabel {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.5);
+}
+
+.headerSub {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+  margin: 2px auto 0;
+}
+
+.artContainer {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0 16px;
+  flex: 0 0 auto;
+}
+
+.artGlow {
+  position: absolute;
+  inset: -20px;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.trackInfo {
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.trackTitle {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 4px;
+  letter-spacing: -0.01em;
+}
+
+.trackArtist {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.6);
+  margin: 0;
+}
+
+.likeBtn {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  flex-shrink: 0;
+  transition: color 0.2s, transform 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.likeBtn.liked {
+  color: #e85d8a;
+}
+
+.likeBtn:active {
+  transform: scale(0.85);
+}
+
+.likeBtn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.seekArea {
+  padding: 20px 24px 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.progressBar {
+  cursor: pointer;
+  padding: 12px 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.progressTrack {
+  height: 3px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 2px;
+  position: relative;
+}
+
+.progressFill {
+  height: 100%;
+  background: #fff;
+  border-radius: 2px;
+  transition: width 0.1s linear;
+}
+
+.progressThumb {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(0,0,0,0.4);
+  transition: left 0.1s linear;
+}
+
+.timeRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.45);
+  margin-top: 6px;
+  letter-spacing: 0.02em;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.secondaryBtn {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.45);
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  position: relative;
+  transition: color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.secondaryBtn.active {
+  color: rgba(255,255,255,0.9);
+}
+
+.secondaryBtn:active {
+  background: rgba(255,255,255,0.08);
+  border-radius: 50%;
+}
+
+.secondaryBtn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  position: absolute;
+  bottom: 3px;
+}
+
+.prevBtn,
+.nextBtn {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.85);
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.prevBtn svg,
+.nextBtn svg {
+  width: 28px;
+  height: 28px;
+}
+
+.prevBtn:active,
+.nextBtn:active {
+  background: rgba(255,255,255,0.1);
+}
+
+.playBtn {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #fff;
+  border: none;
+  color: #0a0a14;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(255,255,255,0.2), 0 8px 32px rgba(0,0,0,0.3);
+  transition: transform 0.1s, box-shadow 0.1s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.playBtn:active {
+  transform: scale(0.93);
+  box-shadow: 0 2px 12px rgba(255,255,255,0.15), 0 4px 16px rgba(0,0,0,0.25);
+}
+
+.playBtn svg {
+  width: 28px;
+  height: 28px;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 8px 20px 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.footerBtn {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.footerBtn:active {
+  color: rgba(255,255,255,0.8);
+  background: rgba(255,255,255,0.08);
+}
+
+.footerBtn svg {
+  width: 22px;
+  height: 22px;
+}
